@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEAM Mầm Non – Chuyên Đề Hoá Học</title>
+  
+  <!-- Google Fonts for Editorial Sophistication -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & ROOT VARIABLES
+       ========================================================================== */
+    *, *::before, *::after { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease;
+    }
+
+    /* Colors and tokens for global themes */
+    :root {
+      /* Palette base - Light (Academic Creamy Sand) */
+      --bg-body: #faf8f5;
+      --bg-surface: rgba(255, 255, 255, 0.75);
+      --bg-surface-solid: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --border-color: rgba(35, 31, 32, 0.07);
+      --border-color-hover: rgba(35, 31, 32, 0.15);
+      --text-main: #231f1e;
+      --text-muted: #6b625b;
+      --accent: #c85a32;
+      --accent-rgb: 200, 90, 50;
+      
+      /* STEAM Specific Palettes (Soft HSL Harmony) */
+      --s-bg: #e5edf7; --s-color: #2b5c8f;
+      --t-bg: #ebf5ee; --t-color: #2d6b45;
+      --e-bg: #f9ede6; --e-color: #ba4a00;
+      --a-bg: #f5edf8; --a-color: #693b80;
+      --m-bg: #fbf5e6; --m-color: #8c6b23;
+
+      /* Shadow tokens */
+      --shadow-soft: 0 10px 40px -10px rgba(35, 31, 32, 0.05);
+      --shadow-premium: 0 30px 70px -15px rgba(35, 31, 32, 0.08), 0 10px 30px -15px rgba(35, 31, 32, 0.04);
+      --shadow-inset: inset 0 2px 4px rgba(0,0,0,0.02);
+      
+      /* Radii & typography */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --radius-xl: 36px;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Dark Theme Override (Obsidian Glass) */
+    [data-theme="dark"] {
+      --bg-body: #12100f;
+      --bg-surface: rgba(25, 22, 21, 0.75);
+      --bg-surface-solid: #1c1817;
+      --bg-card: rgba(28, 24, 23, 0.85);
+      --border-color: rgba(255, 255, 255, 0.06);
+      --border-color-hover: rgba(255, 255, 255, 0.15);
+      --text-main: #f5f2eb;
+      --text-muted: #a89f95;
+      --accent: #f07e54;
+      --accent-rgb: 240, 126, 84;
+
+      /* STEAM colors dark context adaptation */
+      --s-bg: rgba(43, 92, 143, 0.2); --s-color: #8bb3e0;
+      --t-bg: rgba(45, 107, 69, 0.2); --t-color: #92d4ab;
+      --e-bg: rgba(186, 74, 0, 0.2); --e-color: #fca772;
+      --a-bg: rgba(105, 59, 128, 0.2); --a-color: #d8a7eb;
+      --m-bg: rgba(140, 107, 35, 0.2); --m-color: #edd193;
+
+      --shadow-premium: 0 40px 80px -20px rgba(0, 0, 0, 0.6);
+      --shadow-soft: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    /* Sepia Theme Override (Cozy Papyrus) */
+    [data-theme="sepia"] {
+      --bg-body: #f4ecd8;
+      --bg-surface: rgba(253, 251, 243, 0.7);
+      --bg-surface-solid: #fcfaf2;
+      --bg-card: rgba(251, 248, 237, 0.85);
+      --border-color: rgba(95, 75, 55, 0.09);
+      --border-color-hover: rgba(95, 75, 55, 0.2);
+      --text-main: #433422;
+      --text-muted: #7d6b58;
+      --accent: #9a4c1f;
+      --accent-rgb: 154, 76, 31;
+
+      --s-bg: #e2ebf5; --s-color: #1a4975;
+      --t-bg: #e3edd6; --t-color: #1e522d;
+      --e-bg: #f5e4da; --e-color: #8c3b0d;
+      --a-bg: #ebdff0; --a-color: #4f2861;
+      --m-bg: #f5eed3; --m-color: #694e13;
+
+      --shadow-premium: 0 30px 60px -15px rgba(67, 52, 34, 0.08);
+      --shadow-soft: 0 10px 30px rgba(67, 52, 34, 0.04);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & GLOBAL STYLES
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+      font-size: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Elegant grid lines decoration in body background */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(var(--border-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      opacity: 0.5;
+      z-index: -2;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      position: relative;
+    }
+
+    a::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      bottom: -2px;
+      left: 0;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Titles style */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    /* Floating navigation for topics selection */
+    .floating-nav {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 6px 12px;
+      display: flex;
+      gap: 6px;
+      box-shadow: var(--shadow-premium);
+      z-index: 100;
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+
+    .floating-nav.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .floating-nav-btn {
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .floating-nav-btn:hover {
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.05);
+    }
+
+    .floating-nav-btn.active {
+      color: #fff !important;
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       3. CONTROLS & HEADER
+       ========================================================================== */
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(var(--bg-body), 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    /* Theme controller UI */
+    .theme-controller {
+      display: flex;
+      align-items: center;
+      background: rgba(35, 31, 32, 0.03);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    [data-theme="dark"] .theme-controller {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .theme-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .theme-btn.active {
+      background: var(--bg-surface-solid);
+      color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    /* ==========================================================================
+       4. HERO BANNER
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 100px 0 120px;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(var(--accent-rgb), 0.08), transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(var(--s-color), 0.06), transparent 45%),
+        var(--bg-surface-solid);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    /* Decorative blurred color spot behind hero */
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.04), transparent 70%);
+      top: -200px;
+      right: -100px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.06);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      border: 1px solid rgba(var(--accent-rgb), 0.1);
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 5vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .hero p.lead {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 36px;
+    }
+
+    .hero-panels {
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .hero-card h3 {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    .hero-card strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    /* Tag pills */
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-tag-pill {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .hero-tag-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. AUTHOR & FACULTY BAR
+       ========================================================================== */
+    .faculty-bar {
+      margin-top: -40px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .faculty-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(30px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 36px;
+      box-shadow: var(--shadow-premium);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .faculty-list {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--s-color));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.2);
+    }
+
+    .author-details strong {
+      display: block;
+      font-size: 16px;
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .author-details span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Email copying container */
+    .email-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(35, 31, 32, 0.03);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] .email-btn {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .email-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .email-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================================
+       6. MAIN SECTION INTRO
+       ========================================================================== */
+    main {
+      padding: 80px 0 120px;
+    }
+
+    .main-intro {
+      max-width: 720px;
+      margin-bottom: 70px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .main-intro h2 {
+      font-size: clamp(32px, 4vw, 44px);
+      margin-bottom: 16px;
+    }
+
+    .main-intro p {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       7. DYNAMIC PROJECT CARD
+       ========================================================================== */
+    .section-title-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+      margin-top: 80px;
+      margin-bottom: 32px;
+    }
+
+    .section-title-left h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title-left p {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0;
+    }
+
+    .section-index {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* The Main Showcase Project Card */
+    .project-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-premium);
+      overflow: hidden;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    /* Section specific tones configured dynamically in wrapper class */
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--topic-tone);
+    }
+
+    /* Topic 1 specific local variables */
+    .topic-volcano {
+      --topic-tone: var(--accent);
+      --topic-tone-rgb: var(--accent-rgb);
+    }
+    
+    /* Topic 2 specific local variables */
+    .topic-filtration {
+      --topic-tone: var(--s-color);
+      --topic-tone-rgb: 43, 92, 143;
+    }
+
+    /* Topic 3 specific local variables */
+    .topic-rainbow {
+      --topic-tone: var(--a-color);
+      --topic-tone-rgb: 105, 59, 128;
+    }
+
+    /* Card Header Bố cục cực kỳ thoáng */
+    .card-heading-block {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 40px 48px 24px;
+      align-items: start;
+    }
+
+    .card-number {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--topic-tone);
+      line-height: 0.8;
+      opacity: 0.25;
+    }
+
+    .card-main-title h4 {
+      font-size: clamp(28px, 3.5vw, 36px);
+      color: var(--topic-tone);
+      margin-bottom: 8px;
+    }
+
+    .card-meta-line {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. MEDIA SHOWCASE HUB (TABBED & ZERO EMBED BUGS)
+       ========================================================================== */
+    .card-body-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      padding: 0 48px 36px;
+    }
+
+    .media-showcase-hub {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .media-tabs {
+      display: flex;
+      background: rgba(35, 31, 32, 0.02);
+      border-bottom: 1px solid var(--border-color);
+      padding: 6px;
+    }
+
+    [data-theme="dark"] .media-tabs {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .media-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .media-tab-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .media-tab-btn.active {
+      background: var(--bg-surface-solid);
+      color: var(--topic-tone);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .media-content {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .media-pane {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .media-pane.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Video player dynamic loading framework */
+    .video-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .video-placeholder::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      transition: background 0.3s ease;
+    }
+
+    .video-placeholder:hover::before {
+      background: rgba(0,0,0,0.5);
+    }
+
+    .play-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .video-placeholder:hover .play-circle {
+      transform: scale(1.1);
+      background: var(--topic-tone);
+      color: #fff;
+    }
+
+    .play-circle svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+      margin-left: 4px;
+    }
+
+    .play-label {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    /* Grid of live photos */
+    .photos-grid-wrapper {
+      padding: 16px;
+      height: 100%;
+      background-color: var(--bg-surface-solid);
+    }
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      height: 100%;
+    }
+
+    .photos-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      cursor: zoom-in;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      border: 1px solid var(--border-color);
+    }
+
+    .photos-grid img:hover {
+      transform: scale(1.03);
+      filter: brightness(0.95);
+    }
+
+    /* ==========================================================================
+       9. SCIENTIFIC PRINCIPLE PANEL
+       ========================================================================== */
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .principle-panel {
+      background: rgba(var(--topic-tone-rgb), 0.04);
+      border: 1px dashed rgba(var(--topic-tone-rgb), 0.2);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: relative;
+    }
+
+    .principle-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--topic-tone);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .principle-title svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .principle-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    /* Skill tags */
+    .skills-panel {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .skills-panel h5 {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .skill-pills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       10. STEAM ALIGNMENT CHIPS
+       ========================================================================== */
+    .steam-integration-header {
+      padding: 24px 48px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .steam-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      padding: 0 48px 36px;
+    }
+
+    .steam-matrix-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 124px;
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .steam-matrix-card.card-s { background-color: var(--s-bg); border-color: rgba(43, 92, 143, 0.1); }
+    .steam-matrix-card.card-t { background-color: var(--t-bg); border-color: rgba(45, 107, 69, 0.1); }
+    .steam-matrix-card.card-e { background-color: var(--e-bg); border-color: rgba(186, 74, 0, 0.1); }
+    .steam-matrix-card.card-a { background-color: var(--a-bg); border-color: rgba(105, 59, 128, 0.1); }
+    .steam-matrix-card.card-m { background-color: var(--m-bg); border-color: rgba(140, 107, 35, 0.1); }
+
+    .steam-matrix-card .steam-letter {
+      position: absolute;
+      right: -8px;
+      bottom: -16px;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.08;
+      font-family: var(--font-sans);
+    }
+
+    .steam-matrix-card .steam-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .steam-matrix-card.card-s .steam-tag { color: var(--s-color); }
+    .steam-matrix-card.card-t .steam-tag { color: var(--t-color); }
+    .steam-matrix-card.card-e .steam-tag { color: var(--e-color); }
+    .steam-matrix-card.card-a .steam-tag { color: var(--a-color); }
+    .steam-matrix-card.card-m .steam-tag { color: var(--m-color); }
+
+    .steam-matrix-card p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       11. MATERIALS CHECKLIST & EXCITING TIMELINE
+       ========================================================================== */
+    .classroom-preparation-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 0 48px 36px;
+    }
+
+    .prep-box {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .box-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .box-header-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--topic-tone);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .box-header-title svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* Materials Checklist Badge Counter */
+    .checklist-counter {
+      background: rgba(var(--topic-tone-rgb), 0.08);
+      color: var(--topic-tone);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--topic-tone-rgb), 0.1);
+    }
+
+    .checklist-items-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      user-select: none;
+      transition: all 0.25s ease;
+    }
+
+    .checklist-label:hover {
+      border-color: rgba(var(--topic-tone-rgb), 0.3);
+      background: rgba(var(--topic-tone-rgb), 0.02);
+    }
+
+    /* Custom Checkbox Engine */
+    .checklist-input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0; width: 0;
+    }
+
+    .custom-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border-color-hover);
+      border-radius: 4px;
+      display: inline-block;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      background: var(--bg-surface-solid);
+      transition: all 0.2s ease;
+    }
+
+    .checklist-label:hover .custom-checkbox {
+      border-color: var(--topic-tone);
+    }
+
+    .checklist-input:checked + .custom-checkbox {
+      background: var(--topic-tone);
+      border-color: var(--topic-tone);
+    }
+
+    .checklist-input:checked + .custom-checkbox::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 4px;
+      height: 8px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .checklist-input:checked ~ .checklist-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    /* Timeline Process Steps */
+    .steps-timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .steps-timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background-color: var(--border-color);
+      z-index: 0;
+    }
+
+    .step-timeline-card {
+      display: flex;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .step-timeline-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-surface-solid);
+      border: 2px solid var(--border-color-hover);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .step-timeline-card:hover .step-timeline-badge {
+      border-color: var(--topic-tone);
+      color: var(--topic-tone);
+    }
+
+    .step-timeline-text {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      flex: 1;
+      transition: all 0.3s ease;
+    }
+
+    .step-timeline-text strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      font-size: 15px;
+    }
+
+    .step-timeline-text p {
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+
+    /* Interactive state of Timeline Steps */
+    .step-timeline-card.completed .step-timeline-badge {
+      background: var(--topic-tone);
+      border-color: var(--topic-tone);
+      color: #fff;
+    }
+
+    .step-timeline-card.completed .step-timeline-text {
+      opacity: 0.65;
+      border-color: transparent;
+      background: rgba(35, 31, 32, 0.02);
+    }
+    
+    [data-theme="dark"] .step-timeline-card.completed .step-timeline-text {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .step-timeline-card.completed .step-timeline-text strong {
+      text-decoration: line-through;
+    }
+
+    /* ==========================================================================
+       12. SOCRATIC QUESTIONS ACCORDION
+       ========================================================================== */
+    .pedagogical-questions-wrap {
+      padding: 0 48px 48px;
+    }
+
+    .pedagogical-box {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-body);
+      transition: all 0.3s ease;
+    }
+
+    .accordion-card:hover {
+      border-color: rgba(var(--topic-tone-rgb), 0.3);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 18px 24px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .accordion-trigger span.q-num {
+      color: var(--topic-tone);
+      margin-right: 8px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+    }
+
+    .accordion-trigger span.q-txt {
+      flex: 1;
+      font-style: italic;
+    }
+
+    .accordion-chevron {
+      width: 16px;
+      height: 16px;
+      fill: var(--text-muted);
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-card.open .accordion-chevron {
+      transform: rotate(180deg);
+      fill: var(--topic-tone);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border-top: 1px solid transparent;
+    }
+
+    .accordion-card.open .accordion-content {
+      border-top-color: var(--border-color);
+    }
+
+    .accordion-content-inner {
+      padding: 20px 24px;
+      background-color: var(--bg-surface-solid);
+    }
+
+    .guideline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(var(--topic-tone-rgb), 0.06);
+      color: var(--topic-tone);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .guideline-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .child-reply {
+      background: var(--bg-body);
+      border-left: 3px solid var(--topic-tone);
+      padding: 12px 16px;
+      margin-top: 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    .child-reply strong {
+      font-style: normal;
+      color: var(--topic-tone);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* ==========================================================================
+       13. FOOTER
+       ========================================================================== */
+    footer {
+      background: var(--bg-surface-solid);
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 80px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .footer-credits {
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       14. CUSTOM MODALS & POPUPS (LIGHTBOX & TOAST)
+       ========================================================================== */
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(18, 16, 15, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .lightbox-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    .lightbox-img-wrapper {
+      max-width: 85%;
+      max-height: 75%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox-modal.active .lightbox-img {
+      transform: scale(1);
+    }
+
+    .lightbox-caption {
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 20px;
+      text-align: center;
+      font-family: var(--font-sans);
+    }
+
+    /* Elegant Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #231f1e;
+      color: #faf8f5;
+      padding: 16px 28px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1100;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #faf8f5;
+      color: #231f1e;
+    }
+
+    .toast.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--accent);
+    }
+
+    /* ==========================================================================
+       15. RESPONSIVE BREAKPOINTS (PERFECT MOBILE UX)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .hero-panels {
+        max-width: 600px;
+      }
+
+      .card-body-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .steam-matrix-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .faculty-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+      }
+
+      .faculty-list {
+        gap: 20px;
+      }
+
+      .classroom-preparation-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .steam-matrix-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-heading-block {
+        padding: 32px 24px 16px;
+        grid-template-columns: 50px 1fr;
+        gap: 16px;
+      }
+
+      .card-number {
+        font-size: 44px;
+      }
+
+      .card-body-grid, 
+      .steam-integration-header, 
+      .steam-matrix-grid, 
+      .classroom-preparation-row, 
+      .pedagogical-questions-wrap {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .media-content {
+        aspect-ratio: 16 / 10;
+      }
+      
+      .photos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .floating-nav {
+        display: none; /* Hide on smaller viewports to prevent layout clutter */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .theme-btn span {
+        display: none; /* Icon-only switcher on narrow viewports */
+      }
+
+      .theme-controller {
+        padding: 2px;
+      }
+
+      .theme-btn {
+        padding: 8px;
+      }
+
+      .steam-matrix-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .checklist-label {
+        font-size: 13.5px;
+        padding: 10px 12px;
+      }
+
+      .step-timeline-text {
+        padding: 12px 16px;
+        font-size: 13.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Nav Menu for topics -->
+  <nav class="floating-nav" id="floatingNav">
+    <button class="floating-nav-btn active" data-target="topic-01">Chuyên đề 5.1</button>
+    <button class="floating-nav-btn" data-target="topic-02">Chuyên đề 5.2</button>
+    <button class="floating-nav-btn" data-target="topic-03">Chuyên đề 5.3</button>
+  </nav>
+
+  <!-- Sticky Elegant Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+        </svg>
+        <span>IBME STEAM</span>
+      </div>
+      
+      <!-- Theme Switcher Container -->
+      <div class="theme-controller">
+        <button class="theme-btn active" id="theme-light" onclick="setTheme('light')">
+          <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+          <span>Sáng</span>
+        </button>
+        <button class="theme-btn" id="theme-dark" onclick="setTheme('dark')">
+          <svg viewBox="0 0 24 24"><path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10C2.2 6.8 6.5 2.5 12 2.2c.5 0 .9.3 1.1.7.2.4.1.9-.2 1.2-1.7 1.8-2.6 4.1-2.6 6.5 0 4.2 3.1 7.8 7.2 8.4.5.1.8.5.9.9.1.4-.1.9-.5 1.1-1.7 1-3.7 1.6-5.6 1.6z"/></svg>
+          <span>Tối</span>
+        </button>
+        <button class="theme-btn" id="theme-sepia" onclick="setTheme('sepia')">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          <span>Giấy ấm</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Chuyên đề 5 · Hướng tiếp cận mới</div>
+        <h1>Thiết kế STEAM<br>Tiếp cận Hóa học</h1>
+        <p class="lead">Tìm hiểu các hiện tượng hóa học, phản ứng giữa các chất và ứng dụng thực tiễn của chúng trong đời sống thông qua các hoạt động bài giảng tối giản, tinh tế cho trẻ mầm non.</p>
+        
+        <div class="hero-tags">
+          <div class="hero-tag-pill">
+            <svg style="width:14px;height:14px;fill:var(--accent)" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+            <span>Phản ứng Axit - Bazơ</span>
+          </div>
+          <div class="hero-tag-pill">
+            <svg style="width:14px;height:14px;fill:var(--s-color)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span>Keo tụ & Lắng cặn</span>
+          </div>
+          <div class="hero-tag-pill">
+            <svg style="width:14px;height:14px;fill:var(--a-color)" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm-1-9h2v2h-2zm0 4h2v2h-2z"/></svg>
+            <span>Hiện tượng Mao dẫn</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right-side Educational Context Panel -->
+      <div class="hero-panels">
+        <div class="hero-card">
+          <h3>Định hướng Triết lý</h3>
+          <strong>Cân bằng Khoa học & Sự Tinh tế</strong>
+          <p>Tài liệu giáo trình trực quan loại bỏ hoàn toàn các trang trí con nít rườm rà. Chúng tôi sử dụng khoảng trắng học thuật, bố cục dòng kẻ gọn gàng và bảng màu mượt mà để tôn vinh vẻ đẹp thuần khiết của phản ứng hóa học.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty Bar: Copyable Contact Details -->
+  <div class="faculty-bar container">
+    <div class="faculty-card">
+      <div class="faculty-list">
+        <div class="author-info">
+          <div class="author-avatar">AV</div>
+          <div class="author-details">
+            <strong>TS. Trần Anh Vũ</strong>
+            <span>Đại học Bách Khoa Hà Nội</span>
+          </div>
+        </div>
+        <div class="author-info">
+          <div class="author-avatar">QH</div>
+          <div class="author-details">
+            <strong>TS. Hoàng Quang Huy</strong>
+            <span>Đại học Bách Khoa Hà Nội</span>
+          </div>
+        </div>
+      </div>
+      <button class="email-btn" onclick="copyEmail('vu.trananh@hust.edu.vn')">
+        <svg viewBox="0 0 24 24">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+        </svg>
+        <span>vu.trananh@hust.edu.vn</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      
+      <!-- Section Intro -->
+      <div class="main-intro">
+        <span class="kicker">Hệ thống Chương trình</span>
+        <h2>Danh mục Chuyên đề Khoa học Hóa học</h2>
+        <p>Giới thiệu 3 thí nghiệm điển hình được thiết kế tinh giản, an toàn và dễ làm cho lứa tuổi mầm non, bám sát cấu trúc STEAM tích hợp kỹ năng thực hành tinh xảo.</p>
+      </div>
+
+      <!-- ==========================================================================
+           CHUYÊN ĐỀ 5.1: BÍ MẬT CỦA NÚI LỬA ĐỎ
+           ========================================================================== -->
+      <div id="topic-01" class="section-title-wrap">
+        <div class="section-title-left">
+          <h3>Nội dung 5.1</h3>
+          <p>Phản ứng hóa học Axit – Bazơ và bọt khí</p>
+        </div>
+        <div class="section-index">Chuyên đề 01</div>
+      </div>
+
+      <article class="project-card topic-volcano">
+        <div class="card-heading-block">
+          <div class="card-number">01</div>
+          <div class="card-main-title">
+            <h4>Bí Mật Của Núi Lửa Đỏ</h4>
+            <div class="card-meta-line">Baking soda + giấm · Khí carbon dioxide (CO₂) · Mô hình đất nặn</div>
+          </div>
+        </div>
+
+        <div class="card-body-grid">
+          <!-- Custom Bug-Free Media Showcase (Tabbed Component) -->
+          <div class="media-showcase-hub">
+            <div class="media-tabs">
+              <button class="media-tab-btn active" onclick="switchMediaTab(this, 'video')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                <span>Video Hướng Dẫn</span>
+              </button>
+              <button class="media-tab-btn" onclick="switchMediaTab(this, 'gallery')">
+                <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                <span>Hình Ảnh Thực Tế</span>
+              </button>
+            </div>
+            
+            <div class="media-content">
+              <!-- Video Pane: Safe click-to-load to prevent frame blocks -->
+              <div class="media-pane video-pane active">
+                <div class="video-container" data-video-id="wFSYLQkMR7U">
+                  <div class="video-placeholder" style="background-image: url('https://images.unsplash.com/photo-1613845205735-a5b026291fe5?w=800&fit=crop');">
+                    <div class="play-circle">
+                      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="play-label">Bấm để xem video thí nghiệm</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Gallery Pane with Zoom-in lightbox capability -->
+              <div class="media-pane gallery-pane">
+                <div class="photos-grid-wrapper">
+                  <div class="photos-grid">
+                    <img src="https://images.unsplash.com/photo-1613845205735-a5b026291fe5?w=500&fit=crop" alt="Mô hình núi lửa đất nặn sặc sỡ" onclick="openLightbox(this)" />
+                    <img src="https://images.unsplash.com/photo-1532094349884-543559be4f60?w=500&fit=crop" alt="Trẻ nhỏ hứng thú trong phòng thí nghiệm hóa học" onclick="openLightbox(this)" />
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=500&fit=crop" alt="Phản ứng sủi bọt CO2 cực mạnh" onclick="openLightbox(this)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scientific Principles and Secondary Skills -->
+          <div class="info-stack">
+            <div class="principle-panel">
+              <div class="principle-title">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.47 18.66l6.53 3.56 6.53-3.56v-4.14l-6.53 3.56-6.53-3.56v4.14z"/></svg>
+                <span>Nguyên lý Hoạt động & Kể chuyện</span>
+              </div>
+              <div class="principle-text">
+                "Khi baking soda và giấm gặp nhau, phản ứng hóa học xảy ra tạo ra khí CO₂. Khí CO₂ này rất 'thích chạy nhảy'. Khi ở trong cốc, chúng không có đủ chỗ chơi nên sẽ bay bay bay lên phía trên, chui vào trong các bóng bọt xà phòng, đẩy bọt trào lên và phun ra khỏi miệng núi lửa."
+              </div>
+            </div>
+            
+            <div class="skills-panel">
+              <h5>Kỹ năng bổ trợ phát triển</h5>
+              <div class="skill-pills-list">
+                <span class="skill-pill">Vận động tinh</span>
+                <span class="skill-pill">Làm việc nhóm</span>
+                <span class="skill-pill">Phối hợp tay - mắt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEAM Framework Matrix Card Grid -->
+        <div class="steam-integration-header">Tích hợp STEAM liên môn</div>
+        <div class="steam-matrix-grid">
+          <div class="steam-matrix-card card-s">
+            <span class="steam-letter">S</span>
+            <span class="steam-tag">S – Khoa học</span>
+            <p>Quan sát hiện tượng sủi bọt ào ạt (phản ứng hóa học) và nhận biết chất khí làm trào bọt ra ngoài.</p>
+          </div>
+          <div class="steam-matrix-card card-t">
+            <span class="steam-letter">T</span>
+            <span class="steam-tag">T – Công nghệ</span>
+            <p>Biết cách sử dụng ống bóp nhỏ giọt (dropper) để hút và nhả dung dịch chính xác.</p>
+          </div>
+          <div class="steam-matrix-card card-e">
+            <span class="steam-letter">E</span>
+            <span class="steam-tag">E – Kỹ thuật</span>
+            <p>Tự tay đắp, bao bọc và tạo hình mô hình núi lửa từ đất nặn dốc quanh cốc nhựa.</p>
+          </div>
+          <div class="steam-matrix-card card-a">
+            <span class="steam-letter">A</span>
+            <span class="steam-tag">A – Nghệ thuật</span>
+            <p>Tự phối màu sắc đỏ, cam, vàng của màu thực phẩm và đất nặn để tạo dòng dung nham sinh động.</p>
+          </div>
+          <div class="steam-matrix-card card-m">
+            <span class="steam-letter">M</span>
+            <span class="steam-tag">M – Toán học</span>
+            <p>Thực hiện các kỹ năng đếm đếm số thìa bột baking soda, đếm số giọt màu thực phẩm.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Classroom Preparation Checklist & Steps Timeline -->
+        <div class="classroom-preparation-row">
+          
+          <!-- Interactive Materials Box with prepared progress indicator -->
+          <div class="prep-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                <span>Nguyên liệu chuẩn bị</span>
+              </span>
+              <span class="checklist-counter" id="counter-01">0 / 7 đã chuẩn bị</span>
+            </div>
+            
+            <div class="checklist-items-grid" data-checklist-id="counter-01">
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Cốc nhựa thấp hoặc hũ sữa chua rỗng (lõi núi lửa)</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Đất nặn, giấy màu (màu nâu, xanh hoặc xám) để đắp</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Bột Baking Soda (chia ra bát nhỏ kèm thìa nhựa)</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Giấm ăn pha màu đỏ/cam sẵn đựng trong cốc nhựa</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">4–5 giọt nước rửa chén (nhỏ sẵn dưới đáy cốc lõi)</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Ống nhỏ giọt (Dropper) hoặc xi-lanh nhựa không kim</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Khay nhựa sâu lòng hứng dung nham, giữ vệ sinh</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Interactive steps list where clicking completes step -->
+          <div class="prep-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <span>Quy trình thực hiện</span>
+              </span>
+            </div>
+            
+            <div class="steps-timeline-list">
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">1</div>
+                <div class="step-timeline-text">
+                  <strong>Làm vỏ núi (E)</strong>
+                  <p>Đặt cốc nhựa giữa khay. Đắp đất nặn xung quanh cốc từ dưới lên thành ngọn núi dốc, chừa phần miệng cốc lộ ra.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">2</div>
+                <div class="step-timeline-text">
+                  <strong>Trang trí núi lửa</strong>
+                  <p>Gắn thêm vài viên sỏi nhỏ hoặc cây nhựa xung quanh chân núi để tăng phần trực quan sinh động.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">3</div>
+                <div class="step-timeline-text">
+                  <strong>Nạp năng lượng (M)</strong>
+                  <p>Xúc và đếm đủ 3 thìa bột trắng Baking Soda đổ vào miệng núi lửa (trong cốc có sẵn vài giọt nước rửa chén).</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">4</div>
+                <div class="step-timeline-text">
+                  <strong>Kích hoạt núi lửa (T, S)</strong>
+                  <p>Sử dụng ống nhỏ giọt hút giấm màu đỏ, di chuyển lên miệng núi lửa và bóp nhẹ cho nước chảy vào để quan sát sủi bọt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion Q&A with child answers and teacher tips -->
+        <div class="pedagogical-questions-wrap">
+          <div class="pedagogical-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                <span>Hệ thống Câu hỏi Gợi mở (Bấm vào để xem gợi ý)</span>
+              </span>
+            </div>
+            
+            <div class="accordion-list">
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q1.</span><span class="q-txt">"Hôm nay chúng mình đã giúp ngọn núi làm được điều gì?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Mục tiêu sư phạm</span>
+                    <p class="guideline-text">Kích thích trẻ tự tổng hợp và diễn đạt lại hiện tượng phun trào của núi lửa vừa tự mình thực hiện.</p>
+                    <div class="child-reply"><strong>Trẻ có thể trả lời:</strong> "Dạ, làm cho núi lửa phun trào bọt màu đỏ ra ngoài cốc nhựa giống dung nham thật!"</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q2.</span><span class="q-txt">"Điều gì đã làm cho các bạn nước đỏ biến thành bọt và trào ra ngoài?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Gợi ý định hướng khoa học</span>
+                    <p class="guideline-text">Giải thích dưới dạng nhân hóa gần gũi. Khi "bột trắng" gặp "bạn nước chua", cả hai sinh ra các bong bóng khí tràn ngập.</p>
+                    <div class="child-reply"><strong>Định hướng đáp án:</strong> Do bạn bột trắng (Baking soda) gặp gỡ bạn nước chua (giấm) phản ứng tạo ra khí CO₂.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q3.</span><span class="q-txt">"Nếu lần sau cô không cho 'bạn nước rửa chén' vào, các con đoán xem bọt núi lửa sẽ nhiều hơn hay ít đi?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Kích thích trí tưởng tượng</span>
+                    <p class="guideline-text">Khuyến khích trẻ suy luận về tính chất giữ khí của chất tạo bọt (xà phòng) giúp bọt trào dâng dày đặc.</p>
+                    <div class="child-reply"><strong>Thực tế khoa học:</strong> Bọt sẽ ít đi rất nhiều và tan rất nhanh vì không có xà phòng khóa bong bóng khí lại thành lớp dung nham bọt dày.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q4.</span><span class="q-txt">"Bây giờ tay của các nhà khoa học tí hon đã dính màu và đất nặn rồi, chúng mình phải làm gì tiếp theo?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Giáo dục thói quen vệ sinh</span>
+                    <p class="guideline-text">Rèn luyện ý thức giữ gìn vệ sinh cá nhân và bảo vệ không gian lớp học sạch sẽ sau hoạt động thực nghiệm hóa chất.</p>
+                    <div class="child-reply"><strong>Thói quen tốt:</strong> Cùng thu dọn đất nặn, lau khay và xếp hàng rửa tay sạch sẽ bằng xà phòng.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==========================================================================
+           CHUYÊN ĐỀ 5.2: LÀM SẠCH NƯỚC BẨN BẰNG PHÈN CHUA
+           ========================================================================== -->
+      <div id="topic-02" class="section-title-wrap">
+        <div class="section-title-left">
+          <h3>Nội dung 5.2</h3>
+          <p>Thí nghiệm keo tụ chất bẩn lơ lửng</p>
+        </div>
+        <div class="section-index">Chuyên đề 02</div>
+      </div>
+
+      <article class="project-card topic-filtration">
+        <div class="card-heading-block">
+          <div class="card-number">02</div>
+          <div class="card-main-title">
+            <h4>Làm Sạch Nước Bằng Phèn Chua</h4>
+            <div class="card-meta-line">Hiện tượng keo tụ · nhôm hydroxide Al(OH)₃ · Lắng cặn chất lỏng</div>
+          </div>
+        </div>
+
+        <div class="card-body-grid">
+          <div class="media-showcase-hub">
+            <div class="media-tabs">
+              <button class="media-tab-btn active" onclick="switchMediaTab(this, 'video')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                <span>Video Hướng Dẫn</span>
+              </button>
+              <button class="media-tab-btn" onclick="switchMediaTab(this, 'gallery')">
+                <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                <span>Hình Ảnh Thực Tế</span>
+              </button>
+            </div>
+            
+            <div class="media-content">
+              <div class="media-pane video-pane active">
+                <div class="video-container" data-video-id="yC3xHM7rF5w">
+                  <div class="video-placeholder" style="background-image: url('https://images.unsplash.com/photo-1602526430780-782d6b1b2a59?w=800&fit=crop');">
+                    <div class="play-circle">
+                      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="play-label">Bấm để tải Video bài giảng</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="media-pane gallery-pane">
+                <div class="photos-grid-wrapper">
+                  <div class="photos-grid">
+                    <img src="https://images.unsplash.com/photo-1602526430780-782d6b1b2a59?w=500&fit=crop" alt="Cốc nước đục bùn ngầu trước khi thí nghiệm lắng cặn" onclick="openLightbox(this)" />
+                    <img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?w=500&fit=crop" alt="Trẻ nhỏ hào hứng khuấy tan dung dịch phèn" onclick="openLightbox(this)" />
+                    <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?w=500&fit=crop" alt="Quy trình phễu lọc tách nước trong suốt" onclick="openLightbox(this)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="principle-panel">
+              <div class="principle-title">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.47 18.66l6.53 3.56 6.53-3.56v-4.14l-6.53 3.56-6.53-3.56v4.14z"/></svg>
+                <span>Giải thích Nguyên lý Khoa học</span>
+              </div>
+              <div class="principle-text">
+                "Khi phèn chua [KAl(SO₄)₂.12H₂O] hòa tan vào nước, nó phân ly và tạo ra các bông nhôm hydroxide Al(OH)₃ mang điện tích dương. Các hạt bụi bẩn lơ lửng mang điện tích âm sẽ bị hút dính lại thành cục to hơn, nặng hơn và tự động chìm lắng xuống đáy cốc nhờ trọng lực."
+              </div>
+            </div>
+            
+            <div class="skills-panel">
+              <h5>Kỹ năng hỗ trợ giáo dục</h5>
+              <div class="skill-pills-list">
+                <span class="skill-pill">Kỹ thuật khuấy đo</span>
+                <span class="skill-pill">Kiên nhẫn quan sát</span>
+                <span class="skill-pill">Khả năng tự lập luận</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steam-integration-header">Tích hợp STEAM liên môn</div>
+        <div class="steam-matrix-grid">
+          <div class="steam-matrix-card card-s">
+            <span class="steam-letter">S</span>
+            <span class="steam-tag">S – Khoa học</span>
+            <p>"Bạn phèn chua" tựa nam châm hút các "bạn bụi bẩn" dính lại thành cục to, nặng quá nên chìm xuống đáy (lắng cặn).</p>
+          </div>
+          <div class="steam-matrix-card card-t">
+            <span class="steam-letter">T</span>
+            <span class="steam-tag">T – Công nghệ</span>
+            <p>Trẻ học cách dùng que khuấy đúng kỹ thuật để hòa tan và vận hành phễu lọc thô.</p>
+          </div>
+          <div class="steam-matrix-card card-e">
+            <span class="steam-letter">E</span>
+            <span class="steam-tag">E – Kỹ thuật</span>
+            <p>Trực tiếp thực hiện đúng quy trình kỹ thuật các bước: Đổ bột -> Khuấy đều -> Chờ lắng -> Gạn lọc.</p>
+          </div>
+          <div class="steam-matrix-card card-a">
+            <span class="steam-letter">A</span>
+            <span class="steam-tag">A – Nghệ thuật</span>
+            <p>Sáng tạo kịch bản kịch nghệ: trẻ đóng vai hạt bụi lơ lửng dính chặt nhau rồi cùng ngồi thụp xuống đất.</p>
+          </div>
+          <div class="steam-matrix-card card-m">
+            <span class="steam-letter">M</span>
+            <span class="steam-tag">M – Toán học</span>
+            <p>Rèn kỹ năng đo lường, đếm số thìa bột phèn chua và quan sát thể tích mực nước trong suốt.</p>
+          </div>
+        </div>
+
+        <div class="classroom-preparation-row">
+          <div class="prep-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                <span>Nguyên liệu chuẩn bị</span>
+              </span>
+              <span class="checklist-counter" id="counter-02">0 / 5 đã chuẩn bị</span>
+            </div>
+            
+            <div class="checklist-items-grid" data-checklist-id="counter-02">
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">2 chiếc cốc nhựa trong suốt (để quan sát từ sườn cốc)</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">1 cốc nước pha đất cát/bùn đục ngầu do cô chuẩn bị</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Bát đựng phèn chua đã nghiền nhỏ thành bột mịn</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Thìa nhựa để xúc bột và que dẹt để khuấy nhẹ</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">Dụng cụ lọc đơn giản (1 cái phễu + bông y tế/giấy lọc)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="prep-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <span>Quy trình thực hiện</span>
+              </span>
+            </div>
+            
+            <div class="steps-timeline-list">
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">1</div>
+                <div class="step-timeline-text">
+                  <strong>Quan sát mẫu nước ban đầu</strong>
+                  <p>Trẻ ngửi thử cốc nước bẩn đục ngầu, đưa tay nhận xét màu sắc và đoán xem nước bẩn từ đâu.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">2</div>
+                <div class="step-timeline-text">
+                  <strong>Xúc phèn chua phép thuật (M)</strong>
+                  <p>Trẻ tự xúc đếm 1–2 thìa bột phèn chua trắng đổ nhẹ nhàng vào cốc nước đục ngầu.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">3</div>
+                <div class="step-timeline-text">
+                  <strong>Khuấy tan nhẹ nhàng (T)</strong>
+                  <p>Khuấy đều que dẹt theo vòng tròn thật nhẹ nhàng, giúp phèn chua tan nhanh đi tìm dính hạt bụi.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">4</div>
+                <div class="step-timeline-text">
+                  <strong>Chờ đợi & Lọc trong (E, S)</strong>
+                  <p>Để yên 3–5 phút, quan sát cặn chìm xuống đáy cốc, sau đó thực hiện lọc thô qua phễu bông y tế.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pedagogical-questions-wrap">
+          <div class="pedagogical-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                <span>Hệ thống Câu hỏi Gợi mở (Bấm vào để xem gợi ý)</span>
+              </span>
+            </div>
+            
+            <div class="accordion-list">
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q1.</span><span class="q-txt">"Các con nhìn xem cốc nước này có màu gì? Chúng mình nhìn thấy đáy không? Vì sao?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Nhận thức thị giác</span>
+                    <p class="guideline-text">Rèn luyện khả năng quan sát chi tiết màu sắc của chất lỏng bẩn lơ lửng trước khi xử lý hóa học.</p>
+                    <div class="child-reply"><strong>Trẻ thường trả lời:</strong> "Dạ nước đục màu nâu đen, không thấy đáy cốc vì nhiều đất cát bẩn quá cô ạ."</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q2.</span><span class="q-txt">"Sau khi khuấy bạn phèn chua, các con nhìn xem các bạn bụi nhỏ đang làm gì?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Tiến trình biến đổi</span>
+                    <p class="guideline-text">Kéo sự tập trung của trẻ vào khoảnh khắc bột phèn bắt đầu kết tủa kéo cặn.</p>
+                    <div class="child-reply"><strong>Trẻ quan sát:</strong> "Ô các bạn bụi nhỏ đang tự động ôm lấy nhau dính thành cục to lổn nhổn rồi!"</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q3.</span><span class="q-txt">"Tại sao các bạn bụi không bơi lên trên mặt nước mà lại chìm xuống đáy nằm im?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Lý luận Trọng lực</span>
+                    <p class="guideline-text">Dẫn dắt trẻ hiểu mối liên hệ giữa kích thước, trọng lượng tăng lên sau khi kết tụ và tác dụng lực hút Trái Đất.</p>
+                    <div class="child-reply"><strong>Khái niệm sư phạm:</strong> Vì dính vào nhau tạo ra cục rất to và nặng, nước nâng không nổi nữa nên bị kéo chìm sâu xuống đáy cốc.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q4.</span><span class="q-txt">"Bây giờ phần nước ở phía trên thế nào rồi? Bạn phèn chua đã giúp chúng mình làm gì?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Tổng kết thí nghiệm</span>
+                    <p class="guideline-text">Cho trẻ thấy ứng dụng của phèn chua trong việc làm sạch giếng nước thô ở vùng quê xa xôi.</p>
+                    <div class="child-reply"><strong>Trẻ tự hào:</strong> "Nước ở trên trong suốt rồi! Bạn phèn chua giống siêu nhân hút hết bụi bẩn để cứu nguồn nước sạch."</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==========================================================================
+           CHUYÊN ĐỀ 5.3: SẮC MÀU ĐI BỘ
+           ========================================================================== -->
+      <div id="topic-03" class="section-title-wrap">
+        <div class="section-title-left">
+          <h3>Nội dung 5.3</h3>
+          <p>Hiện tượng mao dẫn và pha trộn màu sắc</p>
+        </div>
+        <div class="section-index">Chuyên đề 03</div>
+      </div>
+
+      <article class="project-card topic-rainbow">
+        <div class="card-heading-block">
+          <div class="card-number">03</div>
+          <div class="card-main-title">
+            <h4>Sắc Màu Đi Bộ</h4>
+            <div class="card-meta-line">Hiện tượng mao dẫn · Lực liên kết phân tử · Pha trộn màu bậc hai</div>
+          </div>
+        </div>
+
+        <div class="card-body-grid">
+          <div class="media-showcase-hub">
+            <div class="media-tabs">
+              <button class="media-tab-btn active" onclick="switchMediaTab(this, 'video')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                <span>Video Hướng Dẫn</span>
+              </button>
+              <button class="media-tab-btn" onclick="switchMediaTab(this, 'gallery')">
+                <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                <span>Hình Ảnh Thực Tế</span>
+              </button>
+            </div>
+            
+            <div class="media-content">
+              <div class="media-pane video-pane active">
+                <div class="video-container" data-video-id="594GYQz3IE4">
+                  <div class="video-placeholder" style="background-image: url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=800&fit=crop');">
+                    <div class="play-circle">
+                      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="play-label">Bấm để tải Video bài giảng</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="media-pane gallery-pane">
+                <div class="photos-grid-wrapper">
+                  <div class="photos-grid">
+                    <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=500&fit=crop" alt="Cầu màu sắc leo sợi giấy rực rỡ" onclick="openLightbox(this)" />
+                    <img src="https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=500&fit=crop" alt="Pha màu thực phẩm màu gốc đỏ và vàng" onclick="openLightbox(this)" />
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500&fit=crop" alt="Nụ cười tự hào của bé khi tạo được màu cam kì diệu" onclick="openLightbox(this)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="principle-panel">
+              <div class="principle-title">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.47 18.66l6.53 3.56 6.53-3.56v-4.14l-6.53 3.56-6.53-3.56v4.14z"/></svg>
+                <span>Nguyên lý Vật Lý & Hóa học</span>
+              </div>
+              <div class="principle-text">
+                "Hiện tượng mao dẫn (Capillary action): Nước tự dịch chuyển leo cao theo các đường ống sợi giấy xenlulozo hẹp ngược chiều trọng lực nhờ lực liên kết nước (lực dính ướt). Khi nước Đỏ và Vàng gặp nhau ở cốc rỗng trung gian, chúng hòa trộn sinh màu Cam thứ cấp."
+              </div>
+            </div>
+            
+            <div class="skills-panel">
+              <h5>Kỹ năng bổ trợ cho bé</h5>
+              <div class="skill-pills-list">
+                <span class="skill-pill">Khéo tay gấp giấy</span>
+                <span class="skill-pill">Định luật pha trộn màu</span>
+                <span class="skill-pill">Kiên nhẫn chờ đợi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steam-integration-header">Tích hợp STEAM liên môn</div>
+        <div class="steam-matrix-grid">
+          <div class="steam-matrix-card card-s">
+            <span class="steam-letter">S</span>
+            <span class="steam-tag">S – Khoa học</span>
+            <p>Nhận biết nước tự "leo" ngược thớ khăn giấy do mao dẫn và hòa chảy sang cốc bên rỗng cạnh.</p>
+          </div>
+          <div class="steam-matrix-card card-t">
+            <span class="steam-letter">T</span>
+            <span class="steam-tag">T – Công nghệ</span>
+            <p>Học thao tác dùng lực ngón tay bóp lọ màu vừa đủ lượng giọt và dùng que khuấy đều.</p>
+          </div>
+          <div class="steam-matrix-card card-e">
+            <span class="steam-letter">E</span>
+            <span class="steam-tag">E – Kỹ thuật</span>
+            <p>Xây dựng cầu vượt chất lỏng: tự căn chỉnh khoảng cách, uốn giấy chữ U chuẩn kết nối.</p>
+          </div>
+          <div class="steam-matrix-card card-a">
+            <span class="steam-letter">A</span>
+            <span class="steam-tag">A – Nghệ thuật</span>
+            <p>Mỹ thuật pha màu: Khám phá cách phối hai màu cơ bản (Đỏ + Vàng) tạo ra màu Cam rực rỡ.</p>
+          </div>
+          <div class="steam-matrix-card card-m">
+            <span class="steam-letter">M</span>
+            <span class="steam-tag">M – Toán học</span>
+            <p>Đếm số giọt màu nhỏ xuống (5 giọt), đếm số cốc (3) và sắp xếp cốc xen kẽ: Có - Rỗng - Có.</p>
+          </div>
+        </div>
+
+        <div class="classroom-preparation-row">
+          <div class="prep-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                <span>Nguyên liệu chuẩn bị</span>
+              </span>
+              <span class="checklist-counter" id="counter-03">0 / 7 đã chuẩn bị</span>
+            </div>
+            
+            <div class="checklist-items-grid" data-checklist-id="counter-03">
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">3 chiếc cốc nhựa trong suốt dáng thấp (giúp cầu giấy ngắn hơn)</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">1 bình rót nước nhỏ để trẻ học kỹ năng rót khéo tay</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">2 lọ phẩm màu thực phẩm đậm đặc (Đỏ và Vàng)</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">2 dải khăn giấy lau bếp dai dài 15cm gấp đôi dọc lại</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">2 que khuấy nước bằng nhựa dẻo</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">1 khay nhựa sâu lòng giữ sạch sẽ lớp học</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" class="checklist-input" onchange="updateChecklist(this)" />
+                <span class="custom-checkbox"></span>
+                <span class="checklist-text">1 khăn lau nhỏ đề phòng trẻ lỡ tay làm đổ giọt nước</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="prep-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <span>Quy trình thực hiện</span>
+              </span>
+            </div>
+            
+            <div class="steps-timeline-list">
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">1</div>
+                <div class="step-timeline-text">
+                  <strong>Xếp nhà xen kẽ (M)</strong>
+                  <p>Trẻ đếm xếp 3 chiếc cốc thẳng hàng theo quy luật: Cốc đầy nước — Cốc rỗng — Cốc đầy nước.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">2</div>
+                <div class="step-timeline-text">
+                  <strong>Rót tràn đầy cốc (T)</strong>
+                  <p>Khéo léo nâng bình rót đầy sát mép nước ở Cốc 1 và Cốc 3 để đường đi của màu ngắn nhất.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">3</div>
+                <div class="step-timeline-text">
+                  <strong>Hòa sắc màu cơ bản (M, T)</strong>
+                  <p>Đếm to nhỏ 5 giọt đỏ vào cốc 1, 5 giọt vàng cốc 3. Lấy que dẹt khuấy đều tan màu.</p>
+                </div>
+              </div>
+              <div class="step-timeline-card" onclick="toggleStep(this)">
+                <div class="step-timeline-badge">4</div>
+                <div class="step-timeline-text">
+                  <strong>Bắc cầu ma thuật (E)</strong>
+                  <p>Uốn dải khăn bếp chữ U ngược, một đầu cốc màu, đầu kia thả cốc rỗng ở giữa làm cầu dẫn nước.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pedagogical-questions-wrap">
+          <div class="pedagogical-box">
+            <div class="box-header-flex">
+              <span class="box-header-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                <span>Hệ thống Câu hỏi Gợi mở (Bấm vào để xem gợi ý)</span>
+              </span>
+            </div>
+            
+            <div class="accordion-list">
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q1.</span><span class="q-txt">"Hôm nay chúng mình đã giúp làm cầu bằng gì để các bạn màu đi bộ?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Mục tiêu kỹ thuật</span>
+                    <p class="guideline-text">Rèn cho trẻ kỹ năng liên hệ giữa vật liệu cấu trúc và công dụng bắc cầu dẫn chất lỏng.</p>
+                    <div class="child-reply"><strong>Trẻ hào hứng:</strong> "Dạ, làm bằng dải khăn giấy dài gấp đôi, đặt giống chiếc cầu vượt nối 3 ngôi nhà cốc nhựa."</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q2.</span><span class="q-txt">"Nếu thay khăn giấy bằng chiếc thước kẻ nhựa, các bạn màu đi qua được không? Vì sao?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Tư duy suy luận sâu</span>
+                    <p class="guideline-text">Định hướng sự khác nhau giữa vật liệu hút nước (xenlulozo xốp giấy) và vật liệu trơn láng kháng nước (nhựa).</p>
+                    <div class="child-reply"><strong>Trẻ suy đoán lý thú:</strong> "Không đâu cô ơi, thước nhựa trơn láng bóng không có các lỗ chân tí hon để hút bám nước màu bò sang được ạ."</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                  <span><span class="q-num">Q3.</span><span class="q-txt">"Chiếc cốc giữa đầy màu cam chưa? Trưa ăn cơm xong, chúng mình cùng chạy ra xem nhé?"</span></span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <span class="guideline-badge">Theo dõi dài hạn</span>
+                    <p class="guideline-text">Dạy trẻ sự kiên trì trong nghiên cứu khoa học. Hiện tượng mao dẫn cần thời gian tích lũy để thấy sự trộn lẫn rõ rệt.</p>
+                    <div class="child-reply"><strong>Hẹn giờ của cô:</strong> Gợi ý trẻ đặt lịch hẹn quay lại sau 30 phút hoặc 1 giờ để tự mình kiểm chứng dòng sông màu Cam kỳ diệu.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">IBME STEAM – Giáo dục Mầm non</div>
+      <p class="footer-desc">Hệ thống bài giảng Chuyên đề 5: Tiếp cận hóa học thực tiễn, tạo lập tư duy khoa học toàn diện và trau chuốt năng lực thẩm mỹ đầu đời cho trẻ.</p>
+      
+      <div class="footer-credits">
+        <span>Tài liệu phân phối bởi Đại học Bách Khoa Hà Nội</span>
+        <span>© 2026 IBME HUST. Bảo lưu mọi quyền tác giả.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Borderless Glassmorphism Image Lightbox -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <div class="lightbox-img-wrapper">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Smooth Toast UI Notification -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24">
+      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+    </svg>
+    <span id="toastText">Đã sao chép Email thành công!</span>
+  </div>
+
+  <!-- ==========================================================================
+       16. INTERACTIVE APP LOGIC (JAVASCRIPT ENGINE)
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       Theme Controller Switcher
+       -------------------------------------------------------------------------- */
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      
+      // Update active state class on buttons
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      const activeBtn = document.getElementById(`theme-${themeName}`);
+      if (activeBtn) activeBtn.classList.add('active');
+      
+      // Save locally
+      localStorage.setItem('steam-theme', themeName);
+    }
+
+    // Load theme from localStorage on start
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('steam-theme') || 'light';
+      setTheme(savedTheme);
+      initVideoPlayers();
+    });
+
+    /* --------------------------------------------------------------------------
+       Preparedness Checklist Logic
+       -------------------------------------------------------------------------- */
+    function updateChecklist(checkbox) {
+      const label = checkbox.closest('.checklist-label');
+      const container = checkbox.closest('.checklist-items-grid');
+      const counterId = container.getAttribute('data-checklist-id');
+      const counterBadge = document.getElementById(counterId);
+      
+      if (checkbox.checked) {
+        label.classList.add('checked');
+      } else {
+        label.classList.remove('checked');
+      }
+      
+      // Compute counts
+      const total = container.querySelectorAll('.checklist-input').length;
+      const checked = container.querySelectorAll('.checklist-input:checked').length;
+      
+      counterBadge.innerText = `${checked} / ${total} đã chuẩn bị`;
+      
+      // Dynamic color styling for completed checklists
+      if (checked === total) {
+        counterBadge.style.background = 'rgba(45, 107, 69, 0.15)';
+        counterBadge.style.color = 'var(--t-color)';
+        counterBadge.style.borderColor = 'rgba(45, 107, 69, 0.3)';
+        showToast("Tuyệt vời! Tất cả nguyên liệu đã sẵn sàng.");
+      } else {
+        counterBadge.style.background = '';
+        counterBadge.style.color = '';
+        counterBadge.style.borderColor = '';
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       Interactive Steps Timeline Completion
+       -------------------------------------------------------------------------- */
+    function toggleStep(card) {
+      card.classList.toggle('completed');
+    }
+
+    /* --------------------------------------------------------------------------
+       Accordion Q&A toggles
+       -------------------------------------------------------------------------- */
+    function toggleAccordion(button) {
+      const card = button.closest('.accordion-card');
+      const content = card.querySelector('.accordion-content');
+      
+      if (card.classList.contains('open')) {
+        content.style.maxHeight = '0px';
+        card.classList.remove('open');
+      } else {
+        // Close others in same accordion stack
+        const parentList = card.closest('.accordion-list');
+        parentList.querySelectorAll('.accordion-card').forEach(item => {
+          item.classList.remove('open');
+          item.querySelector('.accordion-content').style.maxHeight = '0px';
+        });
+        
+        // Open this one
+        content.style.maxHeight = content.scrollHeight + "px";
+        card.classList.add('open');
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       Bug-Free YouTube Video Ingress Play cover loader
+       -------------------------------------------------------------------------- */
+    function initVideoPlayers() {
+      document.querySelectorAll('.video-container').forEach(container => {
+        const placeholder = container.querySelector('.video-placeholder');
+        const videoId = container.getAttribute('data-video-id');
+        
+        placeholder.addEventListener('click', () => {
+          const iframe = document.createElement('iframe');
+          iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`);
+          iframe.setAttribute('title', 'YouTube Video Player');
+          iframe.setAttribute('frameborder', '0');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+          iframe.setAttribute('allowfullscreen', 'true');
+          iframe.style.width = '100%';
+          iframe.style.height = '100%';
+          iframe.style.position = 'absolute';
+          iframe.style.top = '0';
+          iframe.style.left = '0';
+          
+          container.innerHTML = '';
+          container.appendChild(iframe);
+        });
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       Media Tab Controller Switcher
+       -------------------------------------------------------------------------- */
+    function switchMediaTab(btn, tabType) {
+      const hub = btn.closest('.media-showcase-hub');
+      
+      // Update tab buttons
+      hub.querySelectorAll('.media-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Update panels view
+      hub.querySelectorAll('.media-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+      
+      const targetPane = hub.querySelector(`.${tabType}-pane`);
+      if (targetPane) targetPane.classList.add('active');
+    }
+
+    /* --------------------------------------------------------------------------
+       Lightbox Photo Viewer Modal
+       -------------------------------------------------------------------------- */
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(img) {
+      lightboxModal.classList.add('active');
+      lightboxImg.src = img.src.replace('&w=500', '&w=1200'); // Load higher resolution inside lightbox
+      lightboxCaption.innerText = img.alt || "Hình ảnh minh họa thí nghiệm STEAM";
+      document.body.style.overflow = 'hidden'; // Lock background scrolling
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('active');
+      document.body.style.overflow = ''; // Unlock scrolling
+    }
+
+    // Close lightbox on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* --------------------------------------------------------------------------
+       Floating Scroll Navigation Progress Indicator
+       -------------------------------------------------------------------------- */
+    const floatingNav = document.getElementById('floatingNav');
+    const topics = ['topic-01', 'topic-02', 'topic-03'];
+
+    window.addEventListener('scroll', () => {
+      let currentSection = "";
+      const scrollPosition = window.scrollY + 200;
+      
+      // Show floating navigation after hero section
+      if (window.scrollY > 400) {
+        floatingNav.classList.add('visible');
+      } else {
+        floatingNav.classList.remove('visible');
+      }
+      
+      // Find current viewed section
+      topics.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top) {
+            currentSection = id;
+          }
+        }
+      });
+      
+      if (currentSection) {
+        document.querySelectorAll('.floating-nav-btn').forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.getAttribute('data-target') === currentSection) {
+            btn.classList.add('active');
+          }
+        });
+      }
+    });
+
+    // Smooth navigation click
+    document.querySelectorAll('.floating-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          const topOffset = targetEl.offsetTop - 100;
+          window.scrollTo({
+            top: topOffset,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    /* --------------------------------------------------------------------------
+       Email Copier & Custom Toast Popup Notification
+       -------------------------------------------------------------------------- */
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    function showToast(message) {
+      toastText.innerText = message;
+      toast.classList.add('visible');
+      
+      setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 3500);
+    }
+
+    function copyEmail(email) {
+      navigator.clipboard.writeText(email).then(() => {
+        showToast(`Đã sao chép Email: ${email}`);
+      }).catch(err => {
+        showToast("Lỗi! Vui lòng sao chép thủ công.");
+      });
+    }
+  </script>
+</body>
+</html>
